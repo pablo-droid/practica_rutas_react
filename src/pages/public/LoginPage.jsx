@@ -6,7 +6,7 @@ export const LoginPage = () => {
 
     const handleLogin = (event) => {
         event.preventDefault();
-        navigate('/dashboard');
+        navigate('/dashboard', {replace: true});
     };
 
     return (
