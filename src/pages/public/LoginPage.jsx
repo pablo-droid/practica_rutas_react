@@ -1,35 +1,35 @@
 import { useAuth } from "../../hooks/useAuth.js";
 import { useNavigate } from "react-router";
-import { NavBar } from "../../components/NavBar";
 
 export const LoginPage = () => {
-    const {user, isLoged, login, logout} = useAuth();
+    const { user, isLoged, login, logout } = useAuth();
 
     const navigate = useNavigate();
 
-    const handleLogin = (event) => {
+    const handleLogin = async (event) => {
         event.preventDefault();
 
-        login({
-            email: event.target.email.value,
-            password: event.target.password.value,
-            role: 'admin'
-        });
+        try {
+            await login({
+                email: event.target.email.value,
+                password: event.target.password.value
+            });
 
-        navigate('/dashboard', {replace: true});
+            navigate('/dashboard', { replace: true });
+        } catch (error) {
+            console.log(error);
+        }
     };
 
     const handleLogout = (event) => {
         logout();
 
-        navigate('/home', {replace: true});
+        navigate('/home', { replace: true });
     };
 
     return (
         <>
-            <h1>LOGIN</h1>
-
-            <NavBar />
+            <h2>LOGIN</h2>
 
             {isLoged ? (
                 <>
@@ -38,9 +38,9 @@ export const LoginPage = () => {
                 </>
             ) : (
                 <form onSubmit={handleLogin}>
-                    <input type='email' name='email' required placeholder='email'/>
-                    <input type='password' name='password' required placeholder='password'/>
-                    <input type='submit' value='Enviar'/>
+                    <input type='email' name='email' required placeholder='email' />
+                    <input type='password' name='password' required placeholder='password' />
+                    <input type='submit' value='Enviar' />
                 </form>
             )}
         </>

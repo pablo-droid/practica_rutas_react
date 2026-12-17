@@ -1,14 +1,11 @@
 import { useAuth } from "../../hooks/useAuth.js";
-import { NavBar } from "../../components/NavBar";
 
 export const DashboardPage = () => {
     const {user, isLoged} = useAuth();
 
     return (
         <>
-            <h1>DASHBOARD</h1>
-
-            <NavBar />
+            <h2>DASHBOARD</h2>
 
             {isLoged ? (
                 <p>{user.email}</p>

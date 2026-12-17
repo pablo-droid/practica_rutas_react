@@ -2,14 +2,18 @@ import { Navigate, Outlet } from "react-router";
 import { useAuth } from "../hooks/useAuth";
 
 export const PrivateRoutes = ({requiredRole}) => {
-    const {user, isLoged} = useAuth();
+    const {user, isLoged, isLoading} = useAuth();
 
     return (
         <>
-            {(isLoged && user.role === requiredRole) ? (
-                <Outlet />
-            ) : (
+            {isLoading ? (
+                <p>Now loading...</p>
+            ) : !isLoged ? (
                 <Navigate replace to='/login' />
+            ) : user.role !== requiredRole ? (
+                <Navigate replace to='/home' />
+            ) : (
+                <Outlet />
             )}
         </>
     );
