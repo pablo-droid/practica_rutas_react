@@ -3,7 +3,7 @@ import { Link, Outlet } from "react-router";
 export const FeaturesPage = () => {
     return (
         <>
-            <h1>FEATURES</h1>
+            <h2>FEATURES</h2>
 
             <div>
                 <Link to='products'>Productos</Link>

@@ -10,10 +10,6 @@ export const useFetch = () => {
         try {
             const response = await fetch(VITE_URL + query, {
                 ...options,
-                headers: {
-                    'Content-Type': 'application/json',
-                    ...options.heathers
-                },
                 credentials: "include"
             });
             const data = await response.json();
@@ -28,15 +24,12 @@ export const useFetch = () => {
         }
     }
 
-    const getProducts = async () => {
-        return await fetchData('products', {
-            method: 'GET'
-        });
-    }
-
     const createUser = async (name, email, password) => {
         return await fetchData('auth/new', {
             method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
             body: JSON.stringify({ name, email, password })
         });
     }
@@ -44,6 +37,9 @@ export const useFetch = () => {
     const loginUser = async (email, password) => {
         return await fetchData('auth', {
             method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
             body: JSON.stringify({ email, password })
         });
     }
@@ -60,12 +56,33 @@ export const useFetch = () => {
         });
     }
 
+    const createProduct = async (form) => {
+        return await fetchData('products', {
+            method: 'POST',
+            body: form
+        });
+    }
+
+    const getProducts = async () => {
+        return await fetchData('products', {
+            method: 'GET'
+        });
+    }
+
+    const deleteProduct = async (id) => {
+        return await fetchData(`products/${id}`, {
+            method: 'DELETE'
+        });
+    }
+
     return {
         isLoading,
-        getProducts,
         createUser,
         loginUser,
         logoutUser,
-        getUserProfile
+        getUserProfile,
+        createProduct,
+        getProducts,
+        deleteProduct
     }
 }

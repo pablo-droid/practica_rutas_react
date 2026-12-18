@@ -3,7 +3,7 @@ import { AuthContext } from "./AuthContext";
 import { useFetch } from "../hooks/useFetch";
 
 export const AuthProvider = ({ children }) => {
-    const { isLoading, loginUser, logoutUser, getUserProfile } = useFetch();
+    const { isLoading, createUser, loginUser, logoutUser, getUserProfile } = useFetch();
 
     const [user, setUser] = useState(null);
 
@@ -27,6 +27,15 @@ export const AuthProvider = ({ children }) => {
         fetchData();
     }, []);
 
+    const register = async (name, email, password) => {
+        const response = await createUser(name, email, password);
+        if (response.ok) {
+            const {email, role} = response.data;
+            setUser({ email, role });
+            setIsLoged(true);
+        }
+    }
+
     const login = async (userData) => {
         const response = await loginUser(userData.email, userData.password);
         if (response.ok) {
@@ -45,7 +54,7 @@ export const AuthProvider = ({ children }) => {
     };
 
     return (
-        <AuthContext.Provider value={{ user, isLoged, login, logout, isLoading }}>
+        <AuthContext.Provider value={{ user, isLoged, register, login, logout, isLoading }}>
             {children}
         </AuthContext.Provider>
     );

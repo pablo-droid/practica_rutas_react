@@ -1,24 +1,21 @@
-import { useState, useEffect } from "react";
-import { useFetch } from "../hooks/useFetch";
+import { useProducts } from "../hooks/useProducts";
 import "./ProductList.css"
 
-export const ProductList = () => {
-    const {getProducts} = useFetch();
+export const ProductList = ({editable=false}) => {
+    const {products, removeProduct} = useProducts();
 
-    const [products, setProducts] = useState([]);
+    /*const handleEdit = async (id) => {
+        
+    }*/
 
-    useEffect(() => {
-        const fetchData = async () => {
-            const result = await getProducts();
-            if (result.ok) {
-                setProducts(result.data);
-            } else {
-                setProducts([]);
-            }
-        };
-
-        fetchData();
-    }, []);
+    const handleDelete = async (id) => {
+        const result = await removeProduct(id);
+        if (result.ok) {
+            setProducts((prev)=>{
+                return prev.filter(((product)=>{return product.id !== id}));
+            });
+        }
+    }
 
     return (
         <>
@@ -30,6 +27,12 @@ export const ProductList = () => {
                             <div>
                                 <img src={product.imageurl} alt={product.description}/>
                             </div>
+                            {editable && (
+                                <>
+                                    {/*<button onClick={()=>handleEdit(product.id)}>Editar</button>*/}
+                                    <button onClick={()=>handleDelete(product.id)}>Eliminar</button>
+                                </>
+                            )}
                         </div>
                     );
                 })

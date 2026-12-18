@@ -5,7 +5,7 @@ export const ProfilePage = () => {
 
     return (
         <>
-            <h1>PROFILE</h1>
+            <h2>PROFILE</h2>
 
             {isLoged ? (
                 <p>{user.email}</p>
